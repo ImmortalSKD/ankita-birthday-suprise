@@ -101,6 +101,7 @@ body::before{
    ============================================================ */
 section{
   position:relative;
+  z-index:1;
   min-height:100svh;
   display:grid;
   place-items:center;
@@ -778,12 +779,44 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
 /* ============================================================
    PETALS / CONFETTI
    ============================================================ */
+#backgroundStars{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+.background-star{
+  position:absolute;
+  color:var(--gold);
+  opacity:.28;
+  text-shadow:0 0 10px rgba(176,141,87,.45);
+  will-change:transform,opacity;
+  animation:star-float var(--duration) ease-in-out var(--delay) infinite;
+}
+@keyframes star-float{
+  0%,100%{opacity:.18;transform:translate3d(0,0,0) rotate(0deg) scale(.85)}
+  50%{opacity:.72;transform:translate3d(var(--drift-x),var(--drift-y),0) rotate(35deg) scale(1.2)}
+}
 #confetti{
   position:fixed;
   inset:0;
   z-index:50;
   pointer-events:none;
   overflow:hidden;
+}
+.confetti-piece{
+  position:absolute;
+  width:8px;
+  height:13px;
+  opacity:0;
+  will-change:transform,opacity;
+  animation:confetti-burst var(--duration) cubic-bezier(.15,.7,.35,1) var(--delay) forwards;
+}
+@keyframes confetti-burst{
+  0%{opacity:0;transform:translate3d(0,0,0) rotate(0) scale(.45)}
+  10%{opacity:1}
+  100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--spin)) scale(.55)}
 }
 .petal{
   position:absolute;
@@ -843,6 +876,7 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
 </head>
 
 <body>
+<div id="backgroundStars" aria-hidden="true"></div>
 <div id="confetti" aria-hidden="true"></div>
 <p class="site-credit">This site is made and licensed by Sayan</p>
 
@@ -1027,7 +1061,7 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
         <p class="phone-feedback" id="phoneFeedback" aria-live="polite"></p>
         <button class="primary" type="submit">Share my number</button>
       </form>
-      <p class="reply-note">This opens an email draft to Sayan. Your number is only shared if you choose to send it.</p>
+      <p class="reply-note">This opens an email draft to Sayan.</p>
     </div>
     <button class="owner-view-button" id="ownerViewButton" type="button">Private owner view</button>
     <div class="saved-number-card" id="savedNumberCard" hidden>
@@ -1084,6 +1118,27 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
 
   /* ---------- rose-petal confetti ---------- */
   const PETAL_COLOURS = ['#c98c8f', '#b9737a', '#dcb7ac', '#c9a56c', '#e3c9ab'];
+  const backgroundStars = document.getElementById('backgroundStars');
+
+  function addBackgroundStars() {
+    const symbols = ['✦', '✧', '⋆'];
+
+    for (let i = 0; i < 34; i++) {
+      const star = document.createElement('span');
+      star.className = 'background-star';
+      star.textContent = symbols[i % symbols.length];
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.fontSize = `${.55 + Math.random() * .75}rem`;
+      star.style.setProperty('--duration', `${6 + Math.random() * 9}s`);
+      star.style.setProperty('--delay', `${-Math.random() * 12}s`);
+      star.style.setProperty('--drift-x', `${Math.random() * 44 - 22}px`);
+      star.style.setProperty('--drift-y', `${-18 - Math.random() * 38}px`);
+      backgroundStars.appendChild(star);
+    }
+  }
+
+  addBackgroundStars();
 
   function petals(count) {
     const root = document.getElementById('confetti');
@@ -1103,6 +1158,36 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
       p.style.height = (10 + Math.random() * 7).toFixed(1) + 'px';
       root.appendChild(p);
       setTimeout(() => p.remove(), 7000);
+    }
+  }
+
+  function confettiBurst(count) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const root = document.getElementById('confetti');
+    const cakeBounds = birthdayCake.getBoundingClientRect();
+    const originX = cakeBounds.left + cakeBounds.width / 2;
+    const originY = cakeBounds.top + cakeBounds.height / 2;
+    const colours = ['#c98c8f', '#b9737a', '#dcb7ac', '#c9a56c', '#e3c9ab', '#f2d879'];
+
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement('i');
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 110 + Math.random() * 260;
+      const duration = 2.2 + Math.random() * 1.4;
+
+      piece.className = 'confetti-piece';
+      piece.style.left = `${originX}px`;
+      piece.style.top = `${originY}px`;
+      piece.style.background = colours[i % colours.length];
+      piece.style.borderRadius = Math.random() > .5 ? '50%' : '1px';
+      piece.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+      piece.style.setProperty('--dy', `${Math.sin(angle) * distance + 90}px`);
+      piece.style.setProperty('--spin', `${Math.random() * 900 - 450}deg`);
+      piece.style.setProperty('--duration', `${duration}s`);
+      piece.style.setProperty('--delay', `${Math.random() * .25}s`);
+      root.appendChild(piece);
+      setTimeout(() => piece.remove(), (duration + .3) * 1000);
     }
   }
 
@@ -1153,7 +1238,8 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
     birthdayCake.classList.add('candles-out');
     wishBtn.textContent = 'Wish made';
     wishMessage.classList.add('show');
-    petals(44);
+    petals(70);
+    confettiBurst(100);
   }
 
   wishBtn.addEventListener('click', startWish);
