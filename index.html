@@ -8,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 /* ============================================================
@@ -79,6 +79,22 @@ body::before{
 }
 
 ::selection{background:rgba(162,103,106,.22);color:var(--ink)}
+
+.site-credit{
+  position:fixed;
+  top:calc(.75rem + env(safe-area-inset-top,0px));
+  right:calc(.9rem + env(safe-area-inset-right,0px));
+  z-index:61;
+  margin:0;
+  padding:.28rem .55rem;
+  border:1px solid rgba(140,110,80,.25);
+  background:rgba(251,245,232,.82);
+  color:var(--ink-3);
+  font-size:.76rem;
+  line-height:1.35;
+  letter-spacing:.04em;
+  pointer-events:none;
+}
 
 /* ============================================================
    LAYOUT
@@ -157,6 +173,7 @@ h2{
   color:var(--ink-3);
   margin-top:1.4rem;
 }
+#ending .small{font-size:.95rem}
 
 /* ============================================================
    ORNAMENTS
@@ -541,6 +558,89 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
   font-size:clamp(1rem,1.6vw,1.09rem);
   color:var(--ink-2);
 }
+.lettercard.writing{
+  font-family:"Caveat","Segoe Print","Bradley Hand",cursive;
+}
+.lettercard.writing p,
+.lettercard.writing .salutation,
+.lettercard.writing .signature,
+.lettercard.writing .closing-line{
+  font-family:"Caveat","Segoe Print","Bradley Hand",cursive;
+  font-weight:400;
+  letter-spacing:.02em;
+}
+.lettercard.writing p{
+  font-size:clamp(1.18rem,2.2vw,1.36rem);
+  line-height:1.75;
+}
+.lettercard.writing .salutation{
+  font-size:clamp(2rem,4.2vw,2.55rem);
+  line-height:1.15;
+}
+.lettercard.writing .closing-line{
+  font-size:clamp(1.28rem,2.4vw,1.52rem);
+  color:var(--rose-deep);
+  margin-bottom:.3rem;
+}
+.lettercard.writing .signature{
+  font-size:clamp(1.55rem,3.4vw,2rem);
+}
+.handwritten-line{
+  min-height:1.75em;
+  white-space:pre-wrap;
+}
+.writing-pen{
+  display:none;
+  position:absolute;
+  width:22px;
+  height:118px;
+  z-index:5;
+  pointer-events:none;
+  transform-origin:7px 110px;
+  transform:rotate(18deg);
+  filter:drop-shadow(3px 5px 3px rgba(58,43,38,.22));
+  opacity:0;
+  transition:left .03s linear, top .03s linear, opacity .18s ease;
+}
+.lettercard.writing .writing-pen.is-writing{
+  display:block;
+  opacity:1;
+  animation:pen-writing .18s ease-in-out infinite alternate;
+}
+@keyframes pen-writing{
+  from{transform:rotate(15deg) translateY(0)}
+  to{transform:rotate(21deg) translateY(1px)}
+}
+.pen-barrel{
+  position:absolute;
+  left:7px;
+  top:14px;
+  width:9px;
+  height:82px;
+  border-radius:6px 6px 3px 3px;
+  background:linear-gradient(90deg,#8e3f3f 0%,#bb7774 28%,#743637 58%,#4f2828 100%);
+  border:1px solid rgba(74,39,38,.65);
+}
+.pen-barrel::before{
+  content:"";
+  position:absolute;
+  left:-2px;
+  right:-2px;
+  bottom:-10px;
+  height:15px;
+  border-radius:2px 2px 50% 50%;
+  background:linear-gradient(90deg,#c6ad75,#f1dfad 45%,#9b8150);
+  clip-path:polygon(0 0,100% 0,72% 100%,28% 100%);
+}
+.pen-nib{
+  position:absolute;
+  left:6px;
+  bottom:0;
+  width:7px;
+  height:14px;
+  background:linear-gradient(90deg,#9e8a64,#e6d9af,#766442);
+  clip-path:polygon(50% 100%,0 0,100% 0);
+}
 .lettercard .salutation{
   font-family:"Pinyon Script", cursive;
   font-size:clamp(1.9rem,4vw,2.4rem);
@@ -603,6 +703,38 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
   font-size:clamp(1.8rem,4vw,2.4rem);
   color:var(--rose-deep);
 }
+.saved-number-card{
+  max-width:28rem;
+  margin:1.5rem auto 0;
+  padding:1.15rem 1.25rem;
+  border:1px solid var(--line);
+  background:rgba(251,245,232,.7);
+}
+.saved-number-card[hidden]{display:none}
+.saved-number-card strong{
+  display:block;
+  margin-top:.35rem;
+  font-size:1.35rem;
+  letter-spacing:.08em;
+  color:var(--rose-deep);
+}
+.saved-number-card .clear-number{
+  margin-top:.75rem;
+  padding:.35rem .6rem;
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-decoration:underline;
+  text-underline-offset:.25em;
+}
+.owner-view-button{
+  display:block;
+  margin:1.25rem auto 0;
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-decoration:underline;
+  text-underline-offset:.25em;
+  opacity:.65;
+}
 .reply-form label{
   display:block;
   margin-bottom:.5rem;
@@ -624,7 +756,6 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
   outline:2px solid var(--rose);
   outline-offset:3px;
 }
-.phone-hint,
 .phone-feedback{
   margin:.45rem 0 0;
   font-size:.9rem;
@@ -684,6 +815,7 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
    RESPONSIVE
    ============================================================ */
 @media (max-width:640px){
+  .site-credit{font-size:.68rem;right:.55rem;top:calc(.55rem + env(safe-area-inset-top,0px))}
   .photo{width:min(16rem,80vw)}
   .photo img{height:clamp(12rem,58vw,18rem)}
   .gallery{gap:2.2rem}
@@ -712,6 +844,7 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
 
 <body>
 <div id="confetti" aria-hidden="true"></div>
+<p class="site-credit">This site is made and licensed by Sayan</p>
 
 <!-- ======================= I. INTRO ======================= -->
 <section id="intro">
@@ -820,26 +953,31 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
     </div>
 
     <article class="lettercard" id="lettercard">
-      <p class="salutation">Dear Ankita,</p>
-      <p>
-        Some people enter our lives quite unexpectedly, and somehow make an
-        ordinary day feel a little more special. Getting to know you has been
-        one of those lovely surprises.
+      <span class="writing-pen" id="writingPen" aria-hidden="true">
+        <span class="pen-barrel"></span>
+        <span class="pen-nib"></span>
+      </span>
+      <p class="salutation handwritten-line">Dear Ankita,</p>
+      <p class="handwritten-line">
+        Some people enter our lives quite unexpectedly, and somehow make an ordinary day
+        feel a little more special. Getting to know you has been one of those lovely surprises.
       </p>
-      <p>
-        I don't know what the future has planned, and I don't want to pretend
-        that I do. I just wanted you to know that I am genuinely glad our paths
-        crossed. I hope 21 brings you beautiful experiences, peaceful days, big
-        reasons to laugh, and everything your heart has been quietly wishing for.
+      <p class="handwritten-line">
+        I don't know what the future has planned, and I don't want to pretend that I do.
+        I just wanted you to know that I am genuinely glad our paths crossed.
       </p>
-      <p>
+      <p class="handwritten-line">
+        I hope 21 brings you beautiful experiences, peaceful days, big reasons to laugh,
+        and everything your heart has been quietly wishing for.
+      </p>
+      <p class="handwritten-line">
         Keep being wonderfully you. And may today remind you how much there is
         to celebrate about you.
       </p>
-      <p style="font-family:'Pinyon Script',cursive;font-size:1.65rem;color:var(--rose-deep);margin-bottom:.3rem">
+      <p class="closing-line handwritten-line">
         Wishing you the happiest birthday,
       </p>
-      <div class="signature">— Sayan ♡</div>
+      <div class="signature handwritten-line">— Sayan ♡</div>
     </article>
   </div>
 </section>
@@ -856,6 +994,7 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
       and may this year be full of moments worth remembering.
     </p>
     <div class="footer">Happy Birthday, Ankita ♡</div>
+    <p class="small">I understand you've blocked me on Instagram, and I'll respect your space rather than contact you elsewhere. Wishing you a lovely birthday.</p>
     <p class="small">Made with a little thought and a lot of care · Sayan</p>
   </div>
 </section>
@@ -882,14 +1021,19 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
         <input id="phoneNumber" name="phone" type="tel" inputmode="numeric"
                autocomplete="tel-national" placeholder="10-digit number"
                pattern="[6-9][0-9]{9}" minlength="10" maxlength="10"
-               aria-describedby="phoneHint phoneFeedback"
+               aria-describedby="phoneFeedback"
                title="Enter exactly 10 digits, starting with 6, 7, 8, or 9. Do not include +91."
                required>
-        <p class="phone-hint" id="phoneHint">Enter 10 digits starting with 6–9, without +91. This checks the number format only; ownership verification requires an OTP.</p>
         <p class="phone-feedback" id="phoneFeedback" aria-live="polite"></p>
         <button class="primary" type="submit">Share my number</button>
       </form>
       <p class="reply-note">This opens an email draft to Sayan. Your number is only shared if you choose to send it.</p>
+    </div>
+    <button class="owner-view-button" id="ownerViewButton" type="button">Private owner view</button>
+    <div class="saved-number-card" id="savedNumberCard" hidden>
+      <span class="eyebrow">Saved number</span>
+      <strong id="savedNumber"></strong>
+      <button class="clear-number" id="clearNumber" type="button">Clear saved number</button>
     </div>
   </div>
 </section>
@@ -916,6 +1060,27 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
   const noBtn = document.getElementById('noBtn');
   const phoneInput = document.getElementById('phoneNumber');
   const phoneFeedback = document.getElementById('phoneFeedback');
+  const savedNumberCard = document.getElementById('savedNumberCard');
+  const savedNumber = document.getElementById('savedNumber');
+  const clearNumber = document.getElementById('clearNumber');
+  const ownerViewButton = document.getElementById('ownerViewButton');
+  const storageKey = 'ankitaBirthdayPhoneNumber';
+  const ownerPasscode = 'Ankita1234';
+
+  function showSavedNumber() {
+    let phone = '';
+    try {
+      phone = localStorage.getItem(storageKey) || '';
+    } catch (error) {
+      console.error('Could not read the saved number:', error);
+    }
+
+    savedNumber.textContent = phone;
+    phoneInput.value = phone;
+    if (!savedNumberCard.hidden) {
+      savedNumberCard.hidden = !phone;
+    }
+  }
 
   /* ---------- rose-petal confetti ---------- */
   const PETAL_COLOURS = ['#c98c8f', '#b9737a', '#dcb7ac', '#c9a56c', '#e3c9ab'];
@@ -1002,11 +1167,65 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
   });
 
   /* ---------- the letter ---------- */
+  const letterLines = Array.from(lettercard.querySelectorAll('.handwritten-line'));
+  const writingPen = document.getElementById('writingPen');
+  let letterWritingStarted = false;
+
+  function positionWritingPen(line, textNode) {
+    if (!textNode.length) return;
+
+    const range = document.createRange();
+    range.setStart(textNode, textNode.length - 1);
+    range.setEnd(textNode, textNode.length);
+    const lastCharacter = range.getBoundingClientRect();
+    const card = lettercard.getBoundingClientRect();
+
+    writingPen.style.left = `${lastCharacter.right - card.left - 9}px`;
+    writingPen.style.top = `${lastCharacter.bottom - card.top - 118}px`;
+  }
+
+  function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  async function startHandwrittenLetter() {
+    if (letterWritingStarted) return;
+    letterWritingStarted = true;
+    lettercard.classList.add('writing');
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const originals = letterLines.map(line => line.textContent.replace(/\s+/g, ' ').trim());
+    letterLines.forEach((line, index) => {
+      line.textContent = '';
+      line.dataset.originalText = originals[index];
+    });
+
+    await wait(850);
+
+    for (const line of letterLines) {
+      const textNode = document.createTextNode('');
+      line.appendChild(textNode);
+      writingPen.classList.add('is-writing');
+
+      for (const character of line.dataset.originalText) {
+        textNode.data += character;
+        positionWritingPen(line, textNode);
+        await wait(character === ' ' ? 120 : 34);
+      }
+
+      await wait(350);
+    }
+
+    writingPen.classList.remove('is-writing');
+  }
+
   function openLetter() {
     if (envelope.classList.contains('open')) return;
     envelope.classList.add('open');
     envelope.setAttribute('aria-expanded', 'true');
     lettercard.classList.add('show');
+    startHandwrittenLetter();
     petals(22);
   }
 
@@ -1045,9 +1264,46 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
     }
 
     const phone = phoneInput.value.trim();
+    try {
+      localStorage.setItem(storageKey, phone);
+    } catch (error) {
+      console.error('Could not store the number locally:', error);
+      phoneFeedback.textContent = 'The number could not be saved in this browser.';
+      phoneFeedback.classList.add('is-invalid');
+      return;
+    }
+
+    showSavedNumber();
     const subject = encodeURIComponent('A little birthday reply');
     const body = encodeURIComponent(`Hi Sayan,\n\nI liked your surprise! Here is my number: ${phone}\n\n— Ankita`);
     window.location.href = `mailto:sayandakua79@gmail.com?subject=${subject}&body=${body}`;
+  });
+
+  clearNumber.addEventListener('click', () => {
+    try {
+      localStorage.removeItem(storageKey);
+      phoneInput.value = '';
+      showSavedNumber();
+    } catch (error) {
+      console.error('Could not clear the saved number:', error);
+    }
+  });
+
+  ownerViewButton.addEventListener('click', () => {
+    const enteredPasscode = window.prompt('Enter the private owner passcode');
+    if (enteredPasscode !== ownerPasscode) {
+      if (enteredPasscode !== null) {
+        window.alert('Incorrect passcode.');
+      }
+      savedNumberCard.hidden = true;
+      return;
+    }
+
+    showSavedNumber();
+    savedNumberCard.hidden = !savedNumber.textContent;
+    if (savedNumberCard.hidden) {
+      window.alert('No number has been saved in this browser yet.');
+    }
   });
 
   document.getElementById('yesBtn').addEventListener('click', () => {
