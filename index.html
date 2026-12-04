@@ -225,7 +225,7 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
   color:var(--ink);
   border:1px solid var(--line);
   background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(232,217,191,.35));
-  transition:color .45s ease, background .45s ease, transform .45s ease, box-shadow .45s ease;
+  transition:color .3s ease, background .3s ease, transform .3s cubic-bezier(.2,.8,.25,1), box-shadow .3s ease;
 }
 .primary::before{
   content:"";
@@ -235,16 +235,35 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
   pointer-events:none;
   transition:border-color .45s ease;
 }
-.primary:hover,
-.primary:focus-visible{
+.primary::after{
+  content:"";
+  position:absolute;
+  top:-20%;
+  bottom:-20%;
+  left:-45%;
+  width:35%;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,.32), transparent);
+  transform:translateX(-180%) skewX(-18deg);
+  pointer-events:none;
+}
+.primary:not(:disabled):hover,
+.primary:not(:disabled):focus-visible{
   color:var(--paper-light);
   background:linear-gradient(180deg, #4a3730, #33251f);
-  transform:translateY(-2px);
-  box-shadow:var(--shadow-soft);
+  transform:translateY(-3px) scale(1.035);
+  box-shadow:0 16px 32px -17px rgba(58,43,38,.78), 0 0 0 5px rgba(176,141,87,.13);
   outline:none;
 }
-.primary:hover::before,
-.primary:focus-visible::before{border-color:rgba(216,195,160,.55)}
+.primary:not(:disabled):hover::before,
+.primary:not(:disabled):focus-visible::before{border-color:rgba(216,195,160,.55)}
+.primary:not(:disabled):hover::after,
+.primary:not(:disabled):focus-visible::after{transform:translateX(470%) skewX(-18deg);transition:transform .7s ease}
+.primary:not(:disabled):active{
+  transform:translateY(0) scale(.97);
+  box-shadow:inset 0 2px 7px rgba(0,0,0,.3);
+  transition-duration:.1s;
+}
+.primary:disabled{cursor:default;opacity:.7}
 
 /* ============================================================
    I. INTRO
